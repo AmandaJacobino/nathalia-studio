@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useInView } from "../../hooks/useInView";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ServicesCarousel() {
+  const [sectionRef, isInView] = useInView();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showControls, setShowControls] = useState(false);
   const [windowWidth, setWindowWidth] = useState(0);
@@ -249,7 +251,11 @@ export default function ServicesCarousel() {
   };
 
   return (
-    <section id="servicos" className="w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white overflow-visible">
+    <section
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      id="servicos"
+      className={`w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white overflow-visible section-hidden ${isInView ? 'section-visible' : ''}`}
+    >
       {/* Título e subtítulo */}
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium [font-family:'Playfair_Display',serif] text-[#444444] mb-4">
@@ -345,7 +351,7 @@ export default function ServicesCarousel() {
                 
                 {/* Descrição principal */}
                 <div className="px-5 sm:px-6 md:px-8 pt-2">
-                  <p className="[font-family:'Inter',sans-serif] text-sm md:text-base text-[#555555] leading-6">
+                  <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#555555] leading-6 text-justify">
                     {services[index].mainDescription}
                   </p>
                 </div>
@@ -354,10 +360,10 @@ export default function ServicesCarousel() {
                 <div className="px-5 sm:px-6 md:px-8 mt-auto pb-6 sm:pb-8 pt-4 sm:pt-6">
                   {services[index].bonus && (
                     <>
-                      <p className="[font-family:'Inter',sans-serif] font-semibold text-[#00c2cb] text-sm md:text-base mb-2">
+                      <p className="[font-family:'Inter',sans-serif] font-semibold text-[#00c2cb] text-base md:text-lg mb-2">
                         Bônus desse serviço:
                       </p>
-                      <p className="[font-family:'Inter',sans-serif] text-sm md:text-base text-[#555555]">
+                      <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#555555]">
                         {services[index].bonus}
                       </p>
                     </>
@@ -365,10 +371,10 @@ export default function ServicesCarousel() {
                   
                   {services[index].combos && (
                     <>
-                      <p className="[font-family:'Inter',sans-serif] font-semibold text-[#00c2cb] text-sm md:text-base mb-2">
+                      <p className="[font-family:'Inter',sans-serif] font-semibold text-[#00c2cb] text-base md:text-lg mb-2">
                         Combos desse serviço:
                       </p>
-                      <p className="[font-family:'Inter',sans-serif] text-sm md:text-base text-[#555555]">
+                      <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#555555]">
                         {services[index].combos}
                       </p>
                     </>

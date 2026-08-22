@@ -50,7 +50,7 @@ export default function Header() {
           {/* MENU DESKTOP */}
           <div className="relative">
             <div className="hidden sm:flex items-center gap-6">
-              <nav className="flex items-center gap-6 text-white text-sm font-medium font-body">
+              <nav className="flex items-center gap-6 text-white text-lg font-medium font-body">
                 {['sobre', 'servicos', 'depoimentos', 'contato'].map((id) => (
                   <a
                     key={id}
@@ -66,7 +66,7 @@ export default function Header() {
                 href="https://api.whatsapp.com/message/NXKDWYFV7D5UF1?autoload=1&app_absent=0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shimmer bg-white text-tiffany font-medium py-2.5 px-8 rounded-full text-sm border-2 border-transparent hover:border-tiffany shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 ml-4"
+                className="btn-shimmer bg-white text-tiffany font-medium py-2.5 px-8 rounded-full text-lg border-2 border-transparent hover:border-tiffany shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 ml-4"
               >
                 Agendar atendimento
               </a>
@@ -112,7 +112,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="btn-shimmer mt-2 w-full bg-gradient-to-tr from-tiffany to-linearTiffany text-white font-medium py-3 rounded-full text-sm border-2 border-transparent hover:from-white hover:to-white hover:text-tiffany hover:border-tiffany shadow-md hover:shadow-lg hover:scale-[1.02] transition-all duration-300 text-center"
+                className="btn-shimmer mt-2 w-full bg-gradient-to-tr from-tiffany to-linearTiffany text-white font-medium py-3 rounded-full text-base border-2 border-transparent hover:from-white hover:to-white hover:text-tiffany hover:border-tiffany shadow-md hover:shadow-lg hover:scale-[1.02] transition-all duration-300 text-center"
               >
                 Agendar atendimento
               </a>

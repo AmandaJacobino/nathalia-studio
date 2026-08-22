@@ -112,7 +112,7 @@ const App: React.FC = () => {
           </div>
 
           {/* Parágrafo */}
-          <p className="text-gray-600 mb-4 lg:mb-5 text-sm sm:text-base text-center">
+          <p className="text-gray-600 mb-4 lg:mb-5 text-base sm:text-lg text-center max-w-2xl mx-auto">
             Estúdio especializado em tratamentos faciais, corporais e bem-estar
           </p>
 

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useInView } from "../../hooks/useInView";
 
 interface FAQ {
   question: string;
@@ -30,13 +31,18 @@ const faqs: FAQ[] = [
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [ref, isInView] = useInView();
 
   const toggleQuestion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section id="FAQ" className="w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white">
+    <section
+      ref={ref as React.RefObject<HTMLElement>}
+      id="FAQ"
+      className={`w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white section-hidden ${isInView ? 'section-visible' : ''}`}
+    >
       {/* Título da seção */}
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium [font-family:'Playfair_Display',serif] text-[#444444]">
@@ -44,11 +50,11 @@ export default function FAQ() {
         </h2>
         <div className="w-24 h-1 bg-[#00c2cb] mx-auto mt-6"></div>
       </div>
-      
+
       {/* Container das perguntas */}
       <div className="max-w-3xl mx-auto">
         {faqs.map((faq, index) => (
-          <div 
+          <div
             key={index}
             className="mb-6"
           >
@@ -56,29 +62,29 @@ export default function FAQ() {
             <button
               onClick={() => toggleQuestion(index)}
               className={`w-full p-5 rounded-3xl transition-all duration-300 ${
-                openIndex === index 
-                ? "bg-[#00c2cb] shadow-md mb-2" 
+                openIndex === index
+                ? "bg-[#00c2cb] shadow-md mb-2"
                 : "bg-[#eaeaea] border border-solid border-[#b2f4f6] hover:bg-[#b2f4f6] hover:bg-opacity-30"
               }`}
             >
-              <p className={`text-center [font-family:'Playfair_Display',serif] font-semibold text-base md:text-lg ${
+              <p className={`text-center [font-family:'Playfair_Display',serif] font-semibold text-lg md:text-xl ${
                 openIndex === index ? "text-white" : "text-[#444444]"
               }`}>
                 {faq.question}
               </p>
               <span className={`block mx-auto mt-2 text-2xl transition-transform duration-300 ${
-                openIndex === index 
-                ? "text-white transform rotate-180" 
+                openIndex === index
+                ? "text-white transform rotate-180"
                 : "text-[#00c2cb]"
               }`}>
                 {openIndex === index ? "▲" : "▼"}
               </span>
             </button>
-            
+
             {/* Conteúdo da resposta */}
             {openIndex === index && (
               <div className="bg-white rounded-3xl p-6 mt-2 shadow-md border border-solid border-[#b2f4f6] transition-all duration-500 animate-fadeIn">
-                <p className="[font-family:'Inter',sans-serif] text-sm md:text-base text-[#444444] leading-6 text-center">
+                <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#444444] leading-7 text-justify">
                   {faq.answer}
                 </p>
               </div>
