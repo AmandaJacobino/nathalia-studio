@@ -16,7 +16,7 @@ export default function Footer() {
 
         {/* Mapa — largura total */}
         <div>
-          <h3 className="[font-family:'Playfair_Display',serif] text-white text-xl font-semibold mb-4">
+          <h3 className="font-title text-white text-xl font-semibold mb-4">
             Como nos encontrar
           </h3>
           <iframe
@@ -33,7 +33,7 @@ export default function Footer() {
 
           {/* Coluna 1 — Horário e Endereço */}
           <div className="flex flex-col gap-8">
-            <h3 className="[font-family:'Playfair_Display',serif] text-white text-xl font-semibold">
+            <h3 className="font-title text-white text-xl font-semibold">
               Informações
             </h3>
 
@@ -42,13 +42,13 @@ export default function Footer() {
                 <Clock size={18} strokeWidth={1.5} className="text-white" />
               </div>
               <div>
-                <p className="[font-family:'Inter',sans-serif] text-white font-semibold text-base mb-1">
+                <p className="font-body text-white font-semibold text-base mb-1">
                   Horário de Atendimento
                 </p>
-                <p className="[font-family:'Inter',sans-serif] text-white/80 text-base">
+                <p className="font-body text-white/80 text-base">
                   Seg a Sex: 9h às 18h
                 </p>
-                <p className="[font-family:'Inter',sans-serif] text-white/80 text-base">
+                <p className="font-body text-white/80 text-base">
                   Sábado: 9h às 15h
                 </p>
               </div>
@@ -59,10 +59,10 @@ export default function Footer() {
                 <MapPin size={18} strokeWidth={1.5} className="text-white" />
               </div>
               <div>
-                <p className="[font-family:'Inter',sans-serif] text-white font-semibold text-base mb-1">
+                <p className="font-body text-white font-semibold text-base mb-1">
                   Endereço
                 </p>
-                <p className="[font-family:'Inter',sans-serif] text-white/80 text-base">
+                <p className="font-body text-white/80 text-base">
                   Rua Catalunha, 212<br />
                   Vila Hortencia — Sorocaba/SP
                 </p>
@@ -72,7 +72,7 @@ export default function Footer() {
 
           {/* Coluna 2 — Contato */}
           <div className="flex flex-col gap-8">
-            <h3 className="[font-family:'Playfair_Display',serif] text-white text-xl font-semibold">
+            <h3 className="font-title text-white text-xl font-semibold">
               Contato
             </h3>
 
@@ -83,14 +83,14 @@ export default function Footer() {
                 </svg>
               </div>
               <div>
-                <p className="[font-family:'Inter',sans-serif] text-white font-semibold text-base mb-1">
+                <p className="font-body text-white font-semibold text-base mb-1">
                   WhatsApp
                 </p>
                 <a
                   href="https://api.whatsapp.com/message/NXKDWYFV7D5UF1?autoload=1&app_absent=0"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="[font-family:'Inter',sans-serif] text-white/80 text-base hover:text-white transition-colors duration-200"
+                  className="font-body text-white/80 text-base hover:text-white transition-colors duration-200"
                 >
                   (15) 99113-1580
                 </a>
@@ -102,12 +102,12 @@ export default function Footer() {
                 <Mail size={18} strokeWidth={1.5} className="text-white" />
               </div>
               <div>
-                <p className="[font-family:'Inter',sans-serif] text-white font-semibold text-base mb-1">
+                <p className="font-body text-white font-semibold text-base mb-1">
                   E-mail
                 </p>
                 <a
                   href="mailto:nahcredidio@gmail.com"
-                  className="[font-family:'Inter',sans-serif] text-white/80 text-base hover:text-white transition-colors duration-200"
+                  className="font-body text-white/80 text-base hover:text-white transition-colors duration-200"
                 >
                   nahcredidio@gmail.com
                 </a>
@@ -118,7 +118,7 @@ export default function Footer() {
               <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
                 <AlertCircle size={18} strokeWidth={1.5} className="text-white" />
               </div>
-              <p className="[font-family:'Inter',sans-serif] text-white/80 text-base mt-2">
+              <p className="font-body text-white/80 text-base mt-2">
                 Atendimento com hora marcada.
               </p>
             </div>
@@ -127,7 +127,7 @@ export default function Footer() {
 
         {/* Divisor */}
         <div className="border-t border-white/20 pt-8 text-center">
-          <p className="[font-family:'Inter',sans-serif] text-white/60 text-sm">
+          <p className="font-body text-white/60 text-sm">
             © {currentYear} Nathalia Credidio Studio — Todos os direitos reservados.
           </p>
         </div>

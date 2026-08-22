@@ -22,14 +22,14 @@ export default function About() {
           </div>
 
           {/* Título */}
-          <h1 className="mt-8 w-full text-3xl font-normal leading-snug [font-family:'Playfair_Display',serif] text-[#444444] text-center">
+          <h1 className="mt-8 w-full text-3xl font-normal leading-snug font-title text-[#444444] text-center">
             Olá, sou a <span className="text-[#00c2cb]">Nathalia</span>.<br />
             Seja <span className="text-[#00c2cb]">bem-vinda</span> ao <br />
             meu studio.
           </h1>
 
           {/* Texto descritivo */}
-          <p className="mt-6 text-justify leading-[28px] text-[#444444] [font-family:'Inter',sans-serif] px-4 min-w-[300px] text-base">
+          <p className="mt-6 text-justify leading-[28px] text-[#444444] font-body px-4 min-w-[300px] text-base">
             Sou especialista em massoterapia e atuo na área de estética há 4 anos.
             Meu objetivo é proporcionar cuidado e bem estar, realçando a beleza
             natural com técnicas adequadas a cada caso e atendimento personalizado.
@@ -59,7 +59,7 @@ export default function About() {
           {/* Coluna esquerda: */}
           <div className="flex flex-col gap-6 ml-72">
             {/* Título */}
-            <h1 className="w-[22rem] text-4xl font-normal leading-snug [font-family:'Playfair_Display',serif] text-[#444444]">
+            <h1 className="w-[22rem] text-4xl font-normal leading-snug font-title text-[#444444]">
               Olá, sou a <span className="text-[#00c2cb]">Nathalia</span>.<br />
               Seja <span className="text-[#00c2cb]">bem-vinda</span> ao <br />
               meu studio.
@@ -97,7 +97,7 @@ export default function About() {
             </div>
 
             {/* Texto descritivo */}
-            <p className="mt-10 text-xl leading-[32px] text-[#444444] [font-family:'Inter',sans-serif] max-w-md text-justify">
+            <p className="mt-10 text-xl leading-[32px] text-[#444444] font-body max-w-md text-justify">
               Sou especialista em massoterapia e atuo na área de estética há 4 anos.
               Meu objetivo é proporcionar cuidado e bem estar, realçando a beleza
               natural com técnicas adequadas a cada caso e atendimento personalizado.

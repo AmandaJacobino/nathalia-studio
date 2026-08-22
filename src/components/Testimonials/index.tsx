@@ -46,10 +46,10 @@ export default function Testimonials() {
 
       {/* Cabeçalho */}
       <div className="text-center mb-16 relative z-10">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium [font-family:'Playfair_Display',serif] text-white mb-4">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium font-title text-white mb-4">
           Depoimentos
         </h2>
-        <p className="text-lg md:text-xl font-medium [font-family:'Inter',sans-serif] text-white/80 tracking-wider">
+        <p className="text-lg md:text-xl font-medium font-body text-white/80 tracking-wider">
           O que nossas clientes estão dizendo
         </p>
         <div className="w-24 h-1 bg-white/40 mx-auto mt-6 rounded-full" />
@@ -66,7 +66,7 @@ export default function Testimonials() {
             <Quote size={28} strokeWidth={1.5} className="text-tiffany opacity-60" />
 
             {/* Texto */}
-            <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#555555] leading-8 flex-1">
+            <p className="font-body text-base md:text-lg text-[#555555] leading-8 flex-1">
               {t.text}
             </p>
 
@@ -74,13 +74,13 @@ export default function Testimonials() {
             <div className="flex items-center gap-4 pt-4 border-t border-[#e8f9fa]">
               {/* Avatar com iniciais */}
               <div className="w-12 h-12 rounded-full bg-gradient-to-br from-tiffany to-linearTiffany flex items-center justify-center flex-shrink-0 shadow-sm">
-                <span className="text-white font-semibold text-sm [font-family:'Inter',sans-serif]">
+                <span className="text-white font-semibold text-sm font-body">
                   {t.initials}
                 </span>
               </div>
 
               <div>
-                <h3 className="[font-family:'Playfair_Display',serif] font-bold text-[#444444] text-lg md:text-xl">
+                <h3 className="font-title font-bold text-[#444444] text-lg md:text-xl">
                   {t.name}
                 </h3>
                 <div className="flex gap-0.5 mt-1">

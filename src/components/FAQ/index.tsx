@@ -46,10 +46,10 @@ export default function FAQ() {
     >
       {/* Cabeçalho */}
       <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium [font-family:'Playfair_Display',serif] text-[#444444] mb-4">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium font-title text-[#444444] mb-4">
           Perguntas frequentes
         </h2>
-        <p className="text-lg md:text-xl font-medium [font-family:'Inter',sans-serif] text-[#444444] tracking-wider">
+        <p className="text-lg md:text-xl font-medium font-body text-[#444444] tracking-wider">
           Tire suas dúvidas antes de agendar
         </p>
         <div className="w-24 h-1 bg-gradient-to-r from-tiffany to-linearTiffany mx-auto mt-6 rounded-full" />
@@ -73,7 +73,7 @@ export default function FAQ() {
                 onClick={() => toggle(index)}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-white"
               >
-                <span className={`[font-family:'Playfair_Display',serif] font-semibold text-lg md:text-xl leading-snug transition-colors duration-300 ${
+                <span className={`font-title font-semibold text-lg md:text-xl leading-snug transition-colors duration-300 ${
                   isOpen ? "text-tiffany" : "text-[#444444]"
                 }`}>
                   {faq.question}
@@ -92,7 +92,7 @@ export default function FAQ() {
                 }`}
               >
                 <div className="px-6 pb-6 border-t border-[#e8f9fa]">
-                  <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#555555] leading-8 mt-4 text-justify">
+                  <p className="font-body text-base md:text-lg text-[#555555] leading-8 mt-4 text-justify">
                     {faq.answer}
                   </p>
                 </div>
