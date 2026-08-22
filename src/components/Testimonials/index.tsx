@@ -1,4 +1,3 @@
-import React from "react";
 import { Star, Quote } from "lucide-react";
 import { useInView } from "../../hooks/useInView";
 
@@ -36,7 +35,7 @@ export default function Testimonials() {
 
   return (
     <section
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={ref}
       id="depoimentos"
       className={`w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 relative overflow-hidden section-hidden ${isInView ? "section-visible" : ""}`}
       style={{ background: "linear-gradient(135deg, #00c2cb 0%, #008f96 60%, #006f75 100%)" }}

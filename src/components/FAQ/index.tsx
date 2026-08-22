@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useInView } from "../../hooks/useInView";
 
@@ -40,7 +40,7 @@ export default function FAQ() {
 
   return (
     <section
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={ref}
       id="FAQ"
       className={`w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white section-hidden ${isInView ? "section-visible" : ""}`}
     >

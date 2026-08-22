@@ -1,4 +1,3 @@
-import React from "react";
 import { Clock, MapPin, Mail, AlertCircle } from "lucide-react";
 import { useInView } from "../../hooks/useInView";
 
@@ -8,7 +7,7 @@ export default function Footer() {
 
   return (
     <footer
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={ref}
       id="contato"
       className={`w-full section-hidden ${isInView ? "section-visible" : ""}`}
       style={{ background: "linear-gradient(135deg, #007a80 0%, #009aa0 50%, #00c2cb 100%)" }}

@@ -1,4 +1,3 @@
-import React from "react";
 import { useInView } from "../../hooks/useInView";
 
 export default function About() {
@@ -6,7 +5,7 @@ export default function About() {
 
   return (
     <section
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={ref}
       id="sobre"
       className={`w-full bg-white py-16 md:py-32 mt-12 md:mt-24 px-4 md:px-20 relative overflow-hidden section-hidden ${isInView ? 'section-visible' : ''}`}
     >
