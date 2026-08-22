@@ -1,10 +1,16 @@
 import React from "react";
+import { useInView } from "../../hooks/useInView";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  
+  const [ref, isInView] = useInView();
+
   return (
-    <section id="contato">
+    <section
+      ref={ref as React.RefObject<HTMLElement>}
+      id="contato"
+      className={`section-hidden ${isInView ? 'section-visible' : ''}`}
+    >
       <footer className="w-full bg-gradient-to-r from-[#00c2cb] to-[#00c2cb] text-white">
         <div className="container mx-auto py-8 px-4 md:px-8 lg:px-16 xl:px-24">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
@@ -29,10 +35,10 @@ export default function Footer() {
                   <h3 className="[font-family:'Inter',sans-serif] font-medium text-base mb-1">
                     Horário de Atendimento
                   </h3>
-                  <p className="[font-family:'Inter',sans-serif] font-normal text-sm">
+                  <p className="[font-family:'Inter',sans-serif] font-normal text-base">
                     Seg a Sex: 9h às 18h
                   </p>
-                  <p className="[font-family:'Inter',sans-serif] font-normal text-sm">
+                  <p className="[font-family:'Inter',sans-serif] font-normal text-base">
                     Sábado: 9h às 15h
                   </p>
                 </div>
@@ -47,7 +53,7 @@ export default function Footer() {
                   <h3 className="[font-family:'Inter',sans-serif] font-medium text-base mb-1">
                     Endereço
                   </h3>
-                  <p className="[font-family:'Inter',sans-serif] font-normal text-sm">
+                  <p className="[font-family:'Inter',sans-serif] font-normal text-base">
                     Rua Catalunha, 212, <br />
                     Vila Hortencia - Sorocaba/SP
                   </p>
@@ -65,7 +71,7 @@ export default function Footer() {
                   <h3 className="[font-family:'Inter',sans-serif] font-medium text-base mb-1">
                     WhatsApp
                   </h3>
-                  <p className="[font-family:'Inter',sans-serif] font-normal text-sm">
+                  <p className="[font-family:'Inter',sans-serif] font-normal text-base">
                     (15) 99113-1580
                   </p>
                 </div>
@@ -79,7 +85,7 @@ export default function Footer() {
                   <h3 className="[font-family:'Inter',sans-serif] font-medium text-base mb-1">
                     E-mail
                   </h3>
-                  <p className="[font-family:'Inter',sans-serif] font-normal text-sm">
+                  <p className="[font-family:'Inter',sans-serif] font-normal text-base">
                     nahcredidio@gmail.com
                   </p>
                 </div>

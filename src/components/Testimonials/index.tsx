@@ -5,6 +5,7 @@ import avatar2 from "../../assets/imagens/avatar02.jpg";
 import avatar3 from "../../assets/imagens/avatar03.jpg";
 import avatar4 from "../../assets/imagens/avatar01.jpg";
 import flor from "../../assets/imagens/flor-de-fundo-opaca.png";
+import { useInView } from "../../hooks/useInView";
 
 interface Testimonial {
   name: string;
@@ -36,8 +37,14 @@ const testimonials: Testimonial[] = [
 ];
 
 export default function Testimonials() {
+  const [ref, isInView] = useInView();
+
   return (
-    <section id="depoimentos" className="w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white relative overflow-hidden" >
+    <section
+      ref={ref as React.RefObject<HTMLElement>}
+      id="depoimentos"
+      className={`w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white relative overflow-hidden section-hidden ${isInView ? 'section-visible' : ''}`}
+    >
       {/* Título e subtítulo */}
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium [font-family:'Playfair_Display',serif] text-[#444444] mb-4">
@@ -47,7 +54,7 @@ export default function Testimonials() {
           O que nossos clientes estão dizendo
         </p>
       </div>
-      
+
       {/* Container dos depoimentos */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-y-8 md:gap-5 justify-items-center">
         {testimonials.map((t, i) => (
@@ -56,8 +63,9 @@ export default function Testimonials() {
             className="bg-[#eaeaea] rounded-3xl border border-solid border-[#b2f4f6] p-6 md:p-8 shadow w-full transition-all duration-300 hover:shadow-lg"
           >
             {/* Comentário */}
-            <p className="[font-family:'Inter',sans-serif] text-sm md:text-base text-[#444444] leading-6 italic text-justify mb-7
-            ">{`"${t.text}"`}</p>
+            <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#444444] leading-7 italic text-justify mb-7">
+              {`"${t.text}"`}
+            </p>
 
             <div className="flex items-center gap-4">
               <img
@@ -66,7 +74,7 @@ export default function Testimonials() {
                 className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-2 border-[#b2f4f6]"
               />
               <div>
-                <h3 className="[font-family:'Playfair_Display',serif] font-bold text-[#00c2cb] text-lg md:text-xl">
+                <h3 className="[font-family:'Playfair_Display',serif] font-bold text-[#00c2cb] text-xl md:text-2xl">
                   {t.name}
                 </h3>
                 <div className="flex gap-1 mt-1">
