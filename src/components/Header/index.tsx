@@ -1,28 +1,26 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [visible, setVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
     const controlHeader = () => {
       const currentScrollY = window.scrollY
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
         setVisible(false)
-        if (menuOpen) {
-          setMenuOpen(false)
-        }
+        setMenuOpen(false)
       } else {
         setVisible(true)
       }
-      setLastScrollY(currentScrollY)
+      lastScrollY.current = currentScrollY
     }
 
-    window.addEventListener('scroll', controlHeader)
+    window.addEventListener('scroll', controlHeader, { passive: true })
     return () => window.removeEventListener('scroll', controlHeader)
-  }, [lastScrollY, menuOpen])
+  }, [])
 
   return (
     <header id="header" className={`w-full bg-gradient-to-r from-[#00c1cbdc] to-[#00c1cb8c] shadow-md px-4 py-4 sticky top-0 z-30 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}`}>
