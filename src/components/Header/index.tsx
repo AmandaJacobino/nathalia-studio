@@ -29,8 +29,11 @@ export default function Header() {
       <header className={`w-full bg-gradient-to-r from-[#00c1cbdc] to-[#00c1cb8c] shadow-md px-4 py-4 sticky top-0 z-30 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}`}>
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
 
-          {/* LOGO */}
-          <div className="flex flex-col items-center justify-center sm:py-0  mx-auto sm:mx-0 ml-32">
+          {/* Espaçador mobile (mesmo tamanho do hambúrguer) — some no desktop */}
+          <div className="w-7 sm:hidden" />
+
+          {/* LOGO — centralizado no mobile, à esquerda no desktop */}
+          <div className="flex flex-col items-center justify-center sm:mr-auto">
             <img
               src="/src/assets/imagens/logo-nc-sem-fundo.png"
               alt="Logo Nathalia Credidio"
@@ -48,44 +51,40 @@ export default function Header() {
           </div>
 
           {/* MENU DESKTOP */}
-          <div className="relative">
-            <div className="hidden sm:flex items-center gap-6">
-              <nav className="flex items-center gap-6 text-white text-lg font-medium font-body">
-                {['sobre', 'servicos', 'depoimentos', 'contato'].map((id) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    className="transition-colors duration-300 relative group"
-                  >
-                    {id.charAt(0).toUpperCase() + id.slice(1)}
-                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white/80 transition-all duration-300 group-hover:w-full"></span>
-                  </a>
-                ))}
-              </nav>
-              <a
-                href="https://api.whatsapp.com/message/NXKDWYFV7D5UF1?autoload=1&app_absent=0"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-shimmer bg-white text-tiffany font-medium py-2.5 px-8 rounded-full text-lg border-2 border-transparent hover:border-tiffany shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 ml-4"
-              >
-                Agendar atendimento
-              </a>
-            </div>
-
-            {/* MENU HAMBÚRGUER MOBILE */}
-            <div className="sm:hidden flex items-center">
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="relative group z-50"
-              >
-                {menuOpen ? (
-                  <X size={28} className="text-white group-active:text-tiffany transition-colors duration-300" />
-                ) : (
-                  <Menu size={28} className="text-white group-active:text-tiffany transition-colors duration-300" />
-                )}
-              </button>
-            </div>
+          <div className="hidden sm:flex items-center gap-6">
+            <nav className="flex items-center gap-6 text-white text-lg font-medium font-body">
+              {['sobre', 'servicos', 'depoimentos', 'contato'].map((id) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className="transition-colors duration-300 relative group"
+                >
+                  {id.charAt(0).toUpperCase() + id.slice(1)}
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white/80 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+              ))}
+            </nav>
+            <a
+              href="https://api.whatsapp.com/message/NXKDWYFV7D5UF1?autoload=1&app_absent=0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shimmer bg-white text-tiffany font-medium py-2.5 px-8 rounded-full text-lg border-2 border-transparent hover:border-tiffany shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 ml-4"
+            >
+              Agendar atendimento
+            </a>
           </div>
+
+          {/* HAMBÚRGUER MOBILE */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="sm:hidden group z-50"
+          >
+            {menuOpen ? (
+              <X size={28} className="text-white group-active:text-tiffany transition-colors duration-300" />
+            ) : (
+              <Menu size={28} className="text-white group-active:text-tiffany transition-colors duration-300" />
+            )}
+          </button>
         </div>
 
         {/* MENU MOBILE DROPDOWN */}
