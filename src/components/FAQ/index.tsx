@@ -71,6 +71,8 @@ export default function FAQ() {
               {/* Pergunta */}
               <button
                 onClick={() => toggle(index)}
+                aria-expanded={isOpen}
+                aria-controls={`faq-answer-${index}`}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-white"
               >
                 <span className={`font-title font-semibold text-lg md:text-xl leading-snug transition-colors duration-300 ${
@@ -87,6 +89,7 @@ export default function FAQ() {
 
               {/* Resposta */}
               <div
+                id={`faq-answer-${index}`}
                 className={`overflow-hidden transition-all duration-300 ${
                   isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                 }`}
