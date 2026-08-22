@@ -6,7 +6,7 @@ const images = [
   "src/assets/imagens/foto-studio03.jpeg",
 ];
 
-const App: React.FC = () => {
+function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -78,4 +78,4 @@ const App: React.FC = () => {
   );
 };
 
-export default App;
+export default Hero;

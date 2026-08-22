@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Sparkles, Scissors, Palette, Wand2, Flower2, Wind, Zap, Waves } from "lucide-react";
 import { useInView } from "../../hooks/useInView";
 
@@ -153,16 +153,16 @@ export default function ServicesCarousel() {
 
   return (
     <section
-      ref={sectionRef as React.RefObject<HTMLElement>}
+      ref={sectionRef}
       id="servicos"
       className={`w-full py-16 md:py-32 px-4 md:px-8 lg:px-16 xl:px-24 bg-white section-hidden ${isInView ? "section-visible" : ""}`}
     >
       {/* Cabeçalho */}
       <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium [font-family:'Playfair_Display',serif] text-[#444444] mb-4">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium font-title text-[#444444] mb-4">
           Conheça nossos serviços mais procurados
         </h2>
-        <p className="text-lg md:text-xl font-medium [font-family:'Inter',sans-serif] text-[#444444] tracking-wider">
+        <p className="text-lg md:text-xl font-medium font-body text-[#444444] tracking-wider">
           Realce sua beleza e relaxe sua mente
         </p>
         <div className="w-24 h-1 bg-gradient-to-r from-tiffany to-linearTiffany mx-auto mt-6 rounded-full" />
@@ -204,23 +204,23 @@ export default function ServicesCarousel() {
                   }}
                 />
                 <div className="mb-3">{serviceIcons[service.icon]}</div>
-                <h3 className="[font-family:'Playfair_Display',serif] font-bold text-white text-xl md:text-2xl text-center leading-tight">
+                <h3 className="font-title font-bold text-white text-xl md:text-2xl text-center leading-tight">
                   {service.title}
                 </h3>
               </div>
 
               {/* Corpo do card */}
               <div className="flex flex-col flex-1 px-6 pt-5 pb-6 gap-4">
-                <p className="[font-family:'Inter',sans-serif] text-base md:text-lg text-[#555555] leading-7 text-justify">
+                <p className="font-body text-base md:text-lg text-[#555555] leading-7 text-justify">
                   {service.mainDescription}
                 </p>
 
                 {service.extra && (
                   <div className="mt-auto border-t border-[#e8f9fa] pt-4">
-                    <p className="[font-family:'Inter',sans-serif] text-sm font-semibold text-[#00c2cb] uppercase tracking-wider mb-1">
+                    <p className="font-body text-sm font-semibold text-[#00c2cb] uppercase tracking-wider mb-1">
                       {service.extra.label}
                     </p>
-                    <p className="[font-family:'Inter',sans-serif] text-base text-[#555555]">
+                    <p className="font-body text-base text-[#555555]">
                       {service.extra.text}
                     </p>
                   </div>
