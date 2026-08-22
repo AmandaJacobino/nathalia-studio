@@ -28,7 +28,7 @@ export default function Header() {
     <section id="header">
       <header className={`w-full bg-gradient-to-r from-[#00c1cbdc] to-[#00c1cb8c] shadow-md px-4 py-4 sticky top-0 z-30 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}`}>
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
-          
+
           {/* LOGO */}
           <div className="flex flex-col items-center justify-center sm:py-0  mx-auto sm:mx-0 ml-32">
             <img
@@ -37,7 +37,7 @@ export default function Header() {
               className="h-12 w-auto"
             />
             <div className="flex flex-col items-center">
-              <div className="text-white text-xl font-serif font-light leading-none mb-1">
+              <div className="text-white text-xl font-logo font-light tracking-widest leading-none mb-1">
                 NATHALIA CREDIDIO
               </div>
               <div className="w-56 h-px bg-white mx-auto mb-1"></div>
@@ -55,10 +55,10 @@ export default function Header() {
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="hover:text-white transition-colors duration-300 relative group"
+                    className="transition-colors duration-300 relative group"
                   >
                     {id.charAt(0).toUpperCase() + id.slice(1)}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-tiffany transition-all duration-300 group-hover:w-full"></span>
+                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white/80 transition-all duration-300 group-hover:w-full"></span>
                   </a>
                 ))}
               </nav>
@@ -66,7 +66,7 @@ export default function Header() {
                 href="https://api.whatsapp.com/message/NXKDWYFV7D5UF1?autoload=1&app_absent=0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-white text-tiffany font-medium py-2.5 px-8 rounded-full transition duration-300 text-sm border-2 border-transparent hover:border-tiffany shadow-sm hover:shadow-md ml-4"
+                className="btn-shimmer bg-white text-tiffany font-medium py-2.5 px-8 rounded-full text-sm border-2 border-transparent hover:border-tiffany shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 ml-4"
               >
                 Agendar atendimento
               </a>
@@ -89,7 +89,7 @@ export default function Header() {
         </div>
 
         {/* MENU MOBILE DROPDOWN */}
-        <div 
+        <div
           className={`absolute left-0 right-0 bg-white shadow-lg rounded-b-lg transition-all duration-300 overflow-hidden ${
             menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
           }`}
@@ -101,10 +101,10 @@ export default function Header() {
                   key={id}
                   href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="relative group py-2 w-full text-center text-tiffany hover:text-tiffany transition-colors duration-300"
+                  className="relative group py-2 w-full text-center text-tiffany transition-colors duration-300"
                 >
                   {id.charAt(0).toUpperCase() + id.slice(1)}
-                  <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-tiffany transition-all duration-300 group-hover:w-full"></span>
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-tiffany transition-all duration-300 group-hover:w-full"></span>
                 </a>
               ))}
               <a
@@ -112,7 +112,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="mt-2 w-full group bg-gradient-to-tr from-tiffany to-linearTiffany text-white font-medium py-3 rounded-full transition duration-300 text-sm border-2 border-transparent hover:from-white hover:to-white hover:text-tiffany hover:border-tiffany shadow-md text-center"
+                className="btn-shimmer mt-2 w-full bg-gradient-to-tr from-tiffany to-linearTiffany text-white font-medium py-3 rounded-full text-sm border-2 border-transparent hover:from-white hover:to-white hover:text-tiffany hover:border-tiffany shadow-md hover:shadow-lg hover:scale-[1.02] transition-all duration-300 text-center"
               >
                 Agendar atendimento
               </a>

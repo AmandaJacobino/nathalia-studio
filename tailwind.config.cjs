@@ -17,6 +17,7 @@ export default {
       fontFamily: {
         title: ['"Playfair Display"', 'serif'],
         body: ['Inter', 'sans-serif'],
+        logo: ['"Cormorant Garamond"', 'serif'],
       },     
     },
   },
